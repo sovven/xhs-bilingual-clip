@@ -1,9 +1,9 @@
 ---
 name: xhs-bilingual-clip
-description: 把 YouTube/Shorts 上的韩综（或其他外语）短视频片段，做成小红书竖屏双语字幕视频，版式参考外研社韩语：黑底 9:16、顶部两行大标题（关键词用强调色）、中间原片、下方原声字幕 + 中文字幕、单词胶囊卡，全部在小红书安全区内；配色用预设（字幕黄/奶油杏/薄荷/雾粉/灰蓝）。同时输出 3:4 封面、小红书文案，以及给剪映/Aegisub 修改用的分层素材（底片、分轨 SRT、可编辑 ASS）。当用户给出视频链接并说"做成小红书""外研社那种格式""加双语字幕"时使用。
+description: 把 YouTube/Shorts 上的韩综（或其他外语）短视频片段，做成小红书竖屏双语字幕视频，版式：黑底 9:16、顶部两行大标题（关键词用强调色）、中间原片、下方原声字幕 + 中文字幕、单词胶囊卡，全部在小红书安全区内；配色用预设（字幕黄/奶油杏/薄荷/雾粉/灰蓝）。同时输出 3:4 封面、小红书文案，以及给剪映/Aegisub 修改用的分层素材（底片、分轨 SRT、可编辑 ASS）。当用户给出视频链接并说"做成小红书""加双语字幕"时使用。
 ---
 
-# 小红书双语字幕短视频（外研社韩语版式）
+# 小红书双语字幕短视频
 
 模板在本 skill 的 `template/`（Remotion 4 项目）。每条视频复制一份模板到新文件夹再改。
 
@@ -38,7 +38,7 @@ description: 把 YouTube/Shorts 上的韩综（或其他外语）短视频片段
 8. **出片**：
    - `npx remotion render src/index.ts Kim out/成片.mp4 --codec=h264 --crf=16 --audio-codec=aac --audio-bitrate=256k`
    - 封面：先挑一帧人物清楚、**没有烧录大字幕**的画面，`ffmpeg -ss <秒> -i public/clip.mp4 -frames:v 1 public/cover_frame.png`；在 config 里设置 `COVER_HOOK`、`COVER_STYLE`、`PALETTE`，然后运行 `npx remotion still src/index.ts Cover out/封面_3比4.png`
-     - `band` 黑底大标题（外研社同款）· `poster` 大字报 · `card` 韩中对照卡 · `reels` Reels 款（参考 Instagram 的 offtheclock.mag、1ma2c：画面铺满，底部两行粗白字，关键词用高亮色，下面一行斜体小字）
+     - `band` 黑底大标题· `poster` 大字报 · `card` 韩中对照卡 · `reels` Reels 款（参考 Instagram 的 offtheclock.mag、1ma2c：画面铺满，底部两行粗白字，关键词用高亮色，下面一行斜体小字）
      - `PALETTE` 是配色预设：`yellow` 字幕黄（默认）/ `apricot` 奶油杏 / `mint` 薄荷 / `rose` 雾粉 / `haze` 灰蓝。不要自己随手挑纯饱和色（浅蓝、荧光绿、正红都很难看），要新配色就按下面的配色规范加一套预设
    - `npm run srt` 生成双语 SRT；`npm run pack` 生成剪映素材（见下）
 9. **文案**：写 `out/小红书文案.txt`，包括标题、正文（剧情钩子 + 视频里的表达词汇表 + 互动提问）、素材出处和话题标签。
@@ -74,5 +74,5 @@ description: 把 YouTube/Shorts 上的韩综（或其他外语）短视频片段
 - 配套工作台：KCLIP Studio（发现 → AI 推荐 → 一键制作）。
 
 ## 注意
-- 不要使用外研社（或其他机构）的 logo、账号名做水印或片尾，除非用户确认自己就是该账号的运营。
+- 不要使用任何机构或其他账号的 logo、账号名做水印或片尾，也不要在标题、文案里提到其他机构或账号。
 - 素材版权归原节目方，交付时提醒用户有被投诉或限流的风险。

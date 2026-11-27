@@ -22,7 +22,7 @@ export const H = 1920;
 export const FPS = 30;
 
 
-// 版面（参考外研社韩语竖屏：黑底 + 顶部两行大标题 + 中间原片 + 下方黄韩白中字幕）
+// 版面：黑底 + 顶部两行大标题 + 中间原片 + 下方黄韩白中字幕
 // 小红书安全区：顶部 150px 状态栏/作者栏，底部 440px（y>1480）文案和互动栏，右侧 140px 点赞收藏图标
 export const SAFE = { top: 150, bottom: 1480, side: 140 };
 const TITLE_TOP = SAFE.top;

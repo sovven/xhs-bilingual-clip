@@ -5,7 +5,7 @@ import { ACCENT, COVER_BRAND, COVER_HOOK, TITLE, VIDEO_H } from "./config";
 import { TitleLines } from "./TitleLines";
 
 // 小红书 3:4 封面，三种常见高互动版式：
-//  band   黑底两行大标题 + 原片画面 + 黄韩白中钩子（外研社同款）
+//  band   黑底两行大标题 + 原片画面 + 韩韩白中钩子
 //  poster 大字报：画面铺满，底部超大描边字，信息流里最抢眼
 //  card   韩中对照卡：上半画面，下半白卡写一句韩语 + 中文（学习类账号常用）
 //  reels  Reels 款（参考 offtheclock / 1ma2c）：画面铺满，下方两行粗白字 + 高亮关键词 + 小字副标题
