@@ -19,7 +19,7 @@ description: 把 YouTube/Shorts 上的韩综（或其他外语）短视频片段
 缺少的工具不要自己下载安装，先告诉用户缺什么、去哪儿装，由用户决定装在哪。
 
 ## 流程
-1. **下载**：`yt-dlp -f "bv*[height>=1080]+ba/b" --merge-output-format mp4 -o original.mp4 <url>`
+1. **下载**：`yt-dlp -f "bv*[height>=1080]+ba/bv*+ba/b" --merge-output-format mp4 --js-runtimes node -o original.mp4 <url>`（没有 1080p 的视频就取能拿到的最好画质）
 2. **看内容**：用 `ffmpeg -vf "fps=2,...,tile=4x4"` 加时间戳拼成联系表，读懂剧情和画面里烧录的字幕。
 3. **裁画面**：Shorts 搬运视频通常上下是纯色底加标题。先运行 `node scripts/detect-crop.mjs original.mp4` 得到 crop 参数，再执行
    `ffmpeg -i original.mp4 -vf "crop=..." -c:v libx264 -crf 14 -pix_fmt yuv420p -c:a aac -b:a 256k public/clip.mp4`。

@@ -31,12 +31,18 @@ const CARD_H = 84;
 const titleBottom = (size: number) => TITLE_TOP + Math.round(size * 1.22 * TITLE.length);
 // 原片宽 1080 原尺寸显示，不裁切不缩放；放得下就字幕+词卡排在下方
 // 放不下（YT 模式）：标题缩小、原片上移，字幕叠在原片上，但一定在安全线以内
-const YT = titleBottom(104) + 28 + 30 + 18 + VIDEO_H + 24 + SUB_SPACE > SAFE.bottom;
+// 出处小字放在标题和原片正中间：上下留白相等，不贴原片
+const CREDIT_H = 30;
+// 标题行高 1.22 的下半截是空的，看起来比实际离得远，所以上面少留一点
+const TITLE_SLACK = (size: number) => Math.round(size * 0.12);
+const CREDIT_GAP = 22;
+const creditBlock = (size: number) => CREDIT_GAP - TITLE_SLACK(size) + CREDIT_H + CREDIT_GAP;
+const YT = titleBottom(104) + creditBlock(104) + 18 + VIDEO_H + 24 + SUB_SPACE > SAFE.bottom;
 const TITLE_SIZE = YT ? 80 : 104;
 const TITLE_BOTTOM = titleBottom(TITLE_SIZE);
-// 间距：标题底 → 出处小字 → 原片，避免出处贴着/压住标题；YT 模式收紧，给字幕腾位置
-const CREDIT_TOP = TITLE_BOTTOM + (YT ? 10 : 28);
-const VIDEO_TOP = CREDIT_TOP + (YT ? 30 : 48);
+// 用户对比过三版选了正中间这版：再往下会重新显得贴着原片
+const CREDIT_TOP = TITLE_BOTTOM + CREDIT_GAP - TITLE_SLACK(TITLE_SIZE);
+const VIDEO_TOP = CREDIT_TOP + CREDIT_H + CREDIT_GAP;
 const SHOW_H = VIDEO_H; // 原片原尺寸，不缩小不裁切
 const SHOW_W = Math.round((W * SHOW_H) / VIDEO_H);
 // YT 模式：中文字幕贴着安全线 1480 往上排（单行），词卡放到原片左上角
@@ -99,6 +105,8 @@ const Credit: React.FC = () => (
       fontFamily: ZH,
       fontWeight: 500,
       fontSize: 22,
+      lineHeight: `${CREDIT_H}px`,
+      height: CREDIT_H,
       letterSpacing: 1,
       color: "#8a8a8a",
     }}
